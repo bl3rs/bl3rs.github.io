@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым Годом, Света!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 0; min-height: 100vh;
+            background: linear-gradient(to bottom, #0a0a1a, #1a1a3a);
+            font-family: 'Raleway', sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            padding: 40px 20px; box-sizing: border-box; overflow-x: hidden; color: white;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2); padding: 50px;
+            border-radius: 25px; max-width: 700px; z-index: 10;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5); animation: fadeIn 2s ease-in-out;
+        }
+        h1 {
+            font-family: 'Marck Script', cursive; font-size: 3.5rem;
+            color: #facc15; margin: 0 0 20px 0; text-align: center;
+        }
+        ul { font-size: 1.15rem; line-height: 1.8; color: #e2e8f0; padding-left: 20px; margin-bottom: 30px; }
+        li { margin-bottom: 15px; }
+        p { font-size: 1.15rem; line-height: 1.8; text-align: justify; color: #e2e8f0; }
+        .btn {
+            display: block; width: fit-content; margin: 30px auto 0; padding: 12px 30px;
+            background: #f472b6; color: white; text-decoration: none; font-weight: bold;
+            border-radius: 30px; transition: 0.3s;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Снег и Сердца */
+        .snowflake { position: absolute; top: -10px; background: white; border-radius: 50%; opacity: 0.8; animation: fall linear infinite; z-index: 1; }
+        @keyframes fall { to { transform: translateY(100vh); } }
+        .heart { position: absolute; bottom: -50px; color: #ff4d6d; font-size: 24px; animation: floatUp linear infinite; z-index: 1; }
+        @keyframes floatUp { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+    <div id="snow-container"></div>
+    <div id="hearts-container"></div>
+
+    <div class="card">
+        <h1>Мои пожелания для тебя</h1>
+        <p>В этот Новый Год и в наш второй месяц я хочу пожелать тебе:</p>
+        <ul>
+            <li>Чтобы все твои самые смелые и сокровенные желания обязательно сбылись.</li>
+            <li>Море здоровья, счастья и поводов для искренней улыбки.</li>
+            <li>Чтобы каждый твой день был наполнен теплом и любовью.</li>
+            <li>И самое главное — чтобы мы всегда были вместе, поддерживали друг друга и радовали каждый день.</li>
+        </ul>
+        <p style="text-align: center; font-size: 1.3rem; font-weight: bold; color: #f472b6; margin-top: 30px;">
+            Спасибо, что ты есть. С Новым Годом, моя девочка! 🎄❤️
+        </p>
+        <a href="index.html" class="btn">Вернуться в начало</a>
+    </div>
+
+    <script>
+        const snowContainer = document.getElementById('snow-container');
+        for (let i = 0; i < 100; i++) {
+            let snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            let size = Math.random() * 5 + 2;
+            snowflake.style.width = size + 'px'; snowflake.style.height = size + 'px';
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            snowflake.style.animationDelay = Math.random() * 5 + 's';
+            snowflake.style.opacity = Math.random() * 0.6 + 0.4;
+            snowContainer.appendChild(snowflake);
+        }
+        const heartsContainer = document.getElementById('hearts-container');
+        for (let i = 0; i < 30; i++) {
+            let heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = '❤';
+            let size = Math.random() * 20 + 15;
+            heart.style.fontSize = size + 'px';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 5 + 4) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heartsContainer.appendChild(heart);
+        }
+    </script>
+</body>
+</html>

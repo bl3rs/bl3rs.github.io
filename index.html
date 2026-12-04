@@ -3,159 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>С Новым Годом, Света!</title>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
-    
+    <title>Сюрприз для Светы</title>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
     <style>
         body {
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-            background: linear-gradient(135deg, #0f172a, #1e1b4b); /* Темный зимний фон */
+            margin: 0; padding: 0; min-height: 100vh;
+            background: linear-gradient(to bottom, #0a0a1a, #1a1a3a); /* Темная зимняя ночь */
             font-family: 'Raleway', sans-serif;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            overflow-x: hidden;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden; position: relative; color: white;
         }
-
-        /* Падающий снег */
-        .snowflake {
-            position: fixed;
-            top: -10px;
-            background: white;
-            border-radius: 50%;
-            opacity: 0.8;
-            animation: fall linear infinite;
-            z-index: 1;
-        }
-
-        @keyframes fall {
-            to { transform: translateY(100vh); }
-        }
-
-        /* Основной контейнер */
-        .content-wrapper {
-            position: relative;
-            z-index: 10;
-            max-width: 800px;
-            margin: 40px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 40px; /* Расстояние между блоками */
-        }
-
-        /* Карточки с текстом */
         .card {
             background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(15px);
             border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            animation: fadeIn 1.5s ease-in-out;
+            padding: 60px 40px; border-radius: 25px; text-align: center;
+            max-width: 600px; z-index: 10; box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            animation: fadeIn 2s ease-in-out;
         }
-
         h1 {
-            font-family: 'Great Vibes', cursive;
-            font-size: 4rem;
-            color: #ffd700; /* Золотой */
-            margin: 0 0 20px 0;
-            text-align: center;
+            font-family: 'Marck Script', cursive;
+            font-size: 3.5rem; color: #facc15; margin: 0 0 20px 0;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
         }
-
-        h2 {
-            font-family: 'Great Vibes', cursive;
-            font-size: 2.5rem;
-            color: #f472b6; /* Розовый */
-            margin-top: 0;
+        p { font-size: 1.3rem; line-height: 1.6; margin-bottom: 30px; color: #e2e8f0; }
+        .btn {
+            display: inline-block; padding: 15px 40px; background: #facc15; color: #0a0a1a;
+            text-decoration: none; font-weight: bold; border-radius: 30px; font-size: 1.2rem;
+            transition: 0.3s; box-shadow: 0 5px 15px rgba(250, 204, 21, 0.4);
         }
-
-        p {
-            font-size: 1.15rem;
-            line-height: 1.8;
-            margin-bottom: 15px;
-            text-align: justify;
-            color: #e2e8f0;
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(250, 204, 21, 0.6); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Снег */
+        .snowflake {
+            position: absolute; top: -10px; background: white; border-radius: 50%;
+            opacity: 0.8; animation: fall linear infinite; z-index: 1;
         }
-
-        ul {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #e2e8f0;
-            padding-left: 20px;
-        }
-
-        li {
-            margin-bottom: 10px;
-        }
-
-        .love-highlight {
-            font-size: 1.4rem;
-            font-weight: bold;
-            color: #f472b6;
-            text-align: center;
-            margin: 30px 0;
-            text-shadow: 0 0 10px rgba(244, 114, 182, 0.5);
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes fall { to { transform: translateY(100vh); } }
     </style>
 </head>
 <body>
-
     <div id="snow-container"></div>
-
-    <div class="content-wrapper">
-        <!-- Блок 1: Красивое поздравление -->
-        <div class="card" style="text-align: center; padding: 60px 40px;">
-            <h1>Света, с Новым Годом!</h1>
-            <p style="text-align: center; font-size: 1.3rem;">Пусть этот год принесёт тебе море счастья, радости и исполнения самых заветных желаний.</p>
-        </div>
-
-        <!-- Блок 2: Признание в любви -->
-        <div class="card">
-            <h2>Моей любимой Свете...</h2>
-            <p>Когда я думаю о том, что сказать тебе в этот Новый Год, слов сразу становится так много, что они не помещаются в одно сообщение. Поэтому я решил написать тебе целый сайт.</p>
-            
-            <p>Этот год был разным, но самым лучшим его моментом было то, что рядом со мной есть ты. Твоя улыбка способна растопить любой снег, а твои глаза светятся ярче любых гирлянд. Ты делаешь мою жизнь теплее и счастливее просто тем, что ты есть.</p>
-            
-            <p class="love-highlight">Я очень сильно тебя люблю. По-настоящему, всем сердцем. ❤️</p>
-        </div>
-
-        <!-- Блок 3: Пожелания -->
-        <div class="card">
-            <h2>Мои пожелания для тебя:</h2>
-            <ul>
-                <li>Чтобы все твои самые смелые и сокровенные желания обязательно сбылись (а я помогу это устроить).</li>
-                <li>Море здоровья, чтобы ты никогда не грустила и не болела.</li>
-                <li>Чтобы каждый твой день начинался с улыбки, а заканчивался счастливым вздохом.</li>
-                <li>Конечно же, чтобы мы были вместе, поддерживали друг друга и радовали каждый день.</li>
-            </ul>
-            <p style="margin-top: 20px;">Спасибо тебе за то, что ты есть. С Новым Годом, моя девочка! 🎄</p>
-        </div>
+    <div class="card">
+        <h1>Привет, Света!</h1>
+        <p>У меня есть кое-какой сюрприз. Нажми на кнопочку ниже, чтобы посмотреть)</p>
+        <a href="page2.html" class="btn">Открыть сюрприз 💌</a>
     </div>
-
-    <!-- Скрипт для создания снега -->
     <script>
+        // Генерация снега
         const snowContainer = document.getElementById('snow-container');
-        const snowflakeCount = 70;
-
-        for (let i = 0; i < snowflakeCount; i++) {
+        for (let i = 0; i < 100; i++) {
             let snowflake = document.createElement('div');
             snowflake.classList.add('snowflake');
             let size = Math.random() * 5 + 2;
             snowflake.style.width = size + 'px';
             snowflake.style.height = size + 'px';
             snowflake.style.left = Math.random() * 100 + 'vw';
-            let duration = Math.random() * 3 + 2;
-            snowflake.style.animationDuration = duration + 's';
+            snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
             snowflake.style.animationDelay = Math.random() * 5 + 's';
+            snowflake.style.opacity = Math.random() * 0.6 + 0.4;
             snowContainer.appendChild(snowflake);
         }
     </script>

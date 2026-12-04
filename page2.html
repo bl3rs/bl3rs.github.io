@@ -3,33 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Моё письмо для Светы</title>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+    <title>Моей любимой Свете</title>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
     <style>
-        body { margin: 0; min-height: 100vh; background: #fdfbf7; font-family: 'Raleway', sans-serif; color: #333; display: flex; justify-content: center; padding: 40px 20px; box-sizing: border-box; }
-        .letter { background: white; padding: 40px 50px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 700px; border-top: 5px solid #ffd700; }
-        h2 { font-family: 'Great Vibes', cursive; font-size: 3rem; color: #2b1055; text-align: center; margin-top: 0; }
-        p { font-size: 1.1rem; line-height: 1.8; margin-bottom: 15px; text-align: justify; }
-        .highlight { color: #b22222; font-weight: 600; text-align: center; font-size: 1.3rem; margin: 30px 0; }
-        .btn-back { display: block; width: fit-content; margin: 30px auto 0; padding: 10px 25px; background: #2b1055; color: white; text-decoration: none; border-radius: 20px; }
-        ul { line-height: 1.8; font-size: 1.1rem; padding-left: 20px; }
+        body {
+            margin: 0; padding: 0; min-height: 100vh;
+            background: linear-gradient(to bottom, #0a0a1a, #1a1a3a);
+            font-family: 'Raleway', sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            padding: 40px 20px; box-sizing: border-box; overflow-x: hidden; color: white;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 50px; border-radius: 25px; max-width: 700px; z-index: 10;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5); animation: fadeIn 2s ease-in-out;
+            position: relative;
+        }
+        h1 {
+            font-family: 'Marck Script', cursive;
+            font-size: 3.5rem; color: #f472b6; margin: 0 0 10px 0; text-align: center;
+        }
+        h2 {
+            font-family: 'Marck Script', cursive;
+            font-size: 2.5rem; color: #facc15; margin-top: 30px; text-align: center;
+        }
+        p { font-size: 1.15rem; line-height: 1.8; margin-bottom: 20px; text-align: justify; color: #e2e8f0; }
+        .highlight {
+            font-size: 1.3rem; font-weight: 600; color: #f472b6; text-align: center;
+            margin: 30px 0; text-shadow: 0 0 10px rgba(244, 114, 182, 0.4);
+        }
+        .btn {
+            display: block; width: fit-content; margin: 30px auto 0; padding: 15px 40px;
+            background: #facc15; color: #0a0a1a; text-decoration: none; font-weight: bold;
+            border-radius: 30px; transition: 0.3s;
+        }
+        .btn:hover { transform: translateY(-3px); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Снег */
+        .snowflake { position: absolute; top: -10px; background: white; border-radius: 50%; opacity: 0.8; animation: fall linear infinite; z-index: 1; }
+        @keyframes fall { to { transform: translateY(100vh); } }
+        
+        /* Сердечки */
+        .heart {
+            position: absolute; bottom: -50px; color: #ff4d6d; font-size: 24px;
+            animation: floatUp linear infinite; z-index: 1;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
     </style>
 </head>
 <body>
-    <div class="letter">
-        <h2>Моей любимой Свете</h2>
-        <p>Света, когда я думаю о том, что сказать тебе в этот Новый Год, слов сразу становится так много, что они не помещаются в одно сообщение. Поэтому я решил написать тебе целый сайт (ну, почти целый).</p>
-        <p>Этот год был разным, но самым лучшим его моментом было то, что рядом со мной есть ты. Твоя улыбка способна растопить любой снег, а твои глаза светятся ярче любых гирлянд. Ты делаешь мою жизнь теплее и счастливее просто тем, что ты есть.</p>
-        <p class="highlight">Я очень сильно тебя люблю. По-настоящему, всем сердцем.</p>
-        <p>В новом году я хочу пожелать тебе:</p>
-        <ul>
-            <li>Чтобы все твои самые смелые и сокровенные желания обязательно сбылись (а я помогу это устроить).</li>
-            <li>Море здоровья, чтобы ты никогда не грустила и не болела.</li>
-            <li>Чтобы каждый твой день начинался с улыбки, а заканчивался счастливым вздохом.</li>
-            <li>Конечно же, чтобы мы были вместе, поддерживали друг друга и радовали каждый день.</li>
-        </ul>
-        <p>Спасибо тебе за то, что ты есть. С Новым Годом, моя девочка! 🎄❤️</p>
-        <a href="index.html" class="btn-back">← Назад на главную</a>
+    <div id="snow-container"></div>
+    <div id="hearts-container"></div>
+
+    <div class="card">
+        <h1>Моя любимая Света...</h1>
+        <p>Пишу тебе это, когда за окном падает снег. Сегодня особенный день — мы вместе уже 2 месяца. Кажется, что это только начало, но в то же время я не представляю свою жизнь без тебя. С 1 ноября моя жизнь наполнилась светом.</p>
+        
+        <p class="highlight">Я очень сильно тебя люблю. Всем сердцем и душой.</p>
+
+        <h2>С Новым Годом и нашим 2-месяцем!</h2>
+        <p>Хочу поздравить тебя с самым волшебным праздником и с нашей маленькой, но такой важной датой. Я хочу, чтобы этот год мы встретили вместе, и чтобы впереди у нас было еще много-много месяцев, лет и счастливых моментов.</p>
+
+        <a href="page3.html" class="btn">И это еще не всё... ⭐</a>
     </div>
+
+    <script>
+        // Снег
+        const snowContainer = document.getElementById('snow-container');
+        for (let i = 0; i < 100; i++) {
+            let snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            let size = Math.random() * 5 + 2;
+            snowflake.style.width = size + 'px';
+            snowflake.style.height = size + 'px';
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            snowflake.style.animationDelay = Math.random() * 5 + 's';
+            snowflake.style.opacity = Math.random() * 0.6 + 0.4;
+            snowContainer.appendChild(snowflake);
+        }
+        // Сердца
+        const heartsContainer = document.getElementById('hearts-container');
+        for (let i = 0; i < 30; i++) {
+            let heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = '❤';
+            let size = Math.random() * 20 + 15;
+            heart.style.fontSize = size + 'px';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 5 + 4) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heartsContainer.appendChild(heart);
+        }
+    </script>
 </body>
 </html>
